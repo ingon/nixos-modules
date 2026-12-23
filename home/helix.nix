@@ -7,8 +7,6 @@ in
     enable = lib.mkEnableOption "home-manager helix config" // {
       default = true;
     };
-
-    package = lib.mkPackageOption pkgs "helix" { };
   };
 
   config = lib.mkIf cfg.enable {
@@ -19,7 +17,6 @@ in
 
     programs.helix = {
       enable = true;
-      package = cfg.package;
       defaultEditor = true;
       languages = {
         language-server.nixd = {
